@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FaFactory, FaGlobeAmericas, FaHandshake, FaDatabase, FaMoneyCheckAlt, FaLeaf } from "react-icons/fa";
+import { FaIndustry, FaGlobeAmericas, FaHandshake, FaDatabase, FaMoneyCheckAlt, FaLeaf } from "react-icons/fa";
 
 const PRIMARY_COLOR = "#16251C";
 const ACCENT_COLOR = "#6DB341";
@@ -34,7 +34,7 @@ const producerData = {
       description: "Access flexible financing solutions to manage working capital and mitigate the risks associated with international trade.",
     },
     {
-      icon: FaFactory,
+      icon: FaIndustry,
       title: "Supply Chain Optimization",
       description: "Integrated tools for inventory management and demand forecasting to keep your facility running at peak efficiency.",
     },
