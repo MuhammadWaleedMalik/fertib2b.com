@@ -67,7 +67,7 @@ export default function LoginPage() {
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@company.com" 
+                placeholder="Email address" 
                 className="w-full pl-12 pr-4 py-4 rounded-xl border border-border focus:ring-2 focus:ring-accent outline-none transition-all"
                 required
               />
