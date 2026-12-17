@@ -92,7 +92,7 @@ export default function ContactPage() {
                   <input
                     type="email"
                     required
-                    placeholder="john@company.com"
+                    placeholder="contact@fertib2b.invalid"
                     className="w-full px-6 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#16251C] transition-all bg-white"
                   />
                 </div>
