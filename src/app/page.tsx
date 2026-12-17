@@ -515,7 +515,7 @@ export default function GetFertilizerPage() {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="you@company.com"
+                    placeholder="Email address"
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#16251C]"
                     required
                   />
