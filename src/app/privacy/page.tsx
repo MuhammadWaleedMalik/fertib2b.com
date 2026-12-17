@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4" style={{ color: PRIMARY_COLOR }}>7. Contact Us</h2>
             <p>
-              If you have any questions about this Privacy Policy, please contact us at privacy@getfertilizer.com.
+              If you have any questions about this Privacy Policy, please contact us at contact@fertib2b.invalid.
             </p>
           </section>
         </div>
