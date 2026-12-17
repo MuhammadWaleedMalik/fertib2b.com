@@ -47,7 +47,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-bold mb-1">Call Us</h4>
-                  <p className="text-gray-400">+30 697 397 8481</p>
+                  <p className="text-gray-400">12345678</p>
                 </div>
               </div>
               <div className="flex gap-6">

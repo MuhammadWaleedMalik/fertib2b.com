@@ -160,10 +160,10 @@ const page11Data = {
   subheading: "Chat to our friendly team",
   paragraph: "If you have questions or need assistance with our B2B marketplace, our team is here to help. Reach out to us anytime for prompt and professional support.",
   contactMethods: [
-    { icon: FaEnvelope, title: "Email", detail: "hello@getfertilizer.com", link: "mailto:hello@getfertilizer.com" },
+    { icon: FaEnvelope, title: "Email", detail: "fertib2b@info.com", link: "mailto:fertib2b@info.com" },
     { icon: FaComments, title: "Live chat", detail: "Chat with us", link: "#" },
     { icon: FaMapMarkerAlt, title: "Office", detail: "Come say hello at our office HQ", link: "#" },
-    { icon: FaPhone, title: "Phone", detail: "Mon-Fri from 8am to 5pm", link: "tel:+1234567890" },
+    { icon: FaPhone, title: "Phone", detail: "Mon-Fri from 8am to 5pm", link: "tel:12345678" },
   ],
 };
 

@@ -5,10 +5,10 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { cookies } from 'next/headers';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_fertib2b_key';
-
 export async function POST(req: Request) {
   try {
+    const JWT_SECRET = process.env.JWT_SECRET;
+    if (!JWT_SECRET) return NextResponse.json({ error: 'Authentication is unavailable' }, { status: 503 });
     const { email, password } = await req.json();
 
     if (!email || !password) {
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     await dbConnect();
     
     const user = await User.findOne({ email });
-    if (!user) {
+    if (!user || user.isBanned) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
-    const token = jwt.sign({ id: user._id, email: user.email }, JWT_SECRET, { expiresIn: '1d' });
+    const token = jwt.sign({ id: user._id, email: user.email, version: user.sessionVersion || 0 }, JWT_SECRET, { expiresIn: '1d' });
 
     const cookieStore = await cookies();
     cookieStore.set('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', path: '/' });

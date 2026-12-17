@@ -5,10 +5,14 @@ import User from '@/models/User';
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password, age, description } = await req.json();
+    const { name, email: suppliedEmail, password, age, description } = await req.json();
+    const email = typeof suppliedEmail === 'string' ? suppliedEmail.trim().toLowerCase() : '';
 
-    if (!name || !email || !password) {
+    if (!name || !email || typeof password !== 'string' || password.length < 8 || password.length > 72) {
       return NextResponse.json({ error: 'Please provide name, email, and password' }, { status: 400 });
+    }
+    if (email === process.env.ADMIN_EMAIL?.toLowerCase()) {
+      return NextResponse.json({ error: 'Email already exists' }, { status: 409 });
     }
 
     await dbConnect();

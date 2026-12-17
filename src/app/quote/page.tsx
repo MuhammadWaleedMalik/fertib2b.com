@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { FaCalculator, FaChevronRight, FaInfoCircle } from "react-icons/fa";
 

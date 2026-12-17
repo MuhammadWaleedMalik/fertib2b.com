@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import { hasAdminSession } from '@/lib/admin-session';
 
 export async function GET() {
   try {
@@ -14,6 +15,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    if (!(await hasAdminSession())) return NextResponse.json({ error: 'Administrator access required' }, { status: 403 });
     const { title, description } = await req.json();
 
     if (!title || !description) {

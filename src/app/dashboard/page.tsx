@@ -71,22 +71,41 @@ export default function DashboardPage() {
   const handleDeleteUser = async (id: string) => {
     if (!confirm("Delete this user?")) return;
     try {
-      await fetch(`/api/users/${id}`, { method: "DELETE" });
+      const response = await fetch(`/api/users/${id}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Could not delete the user");
       toast.success("User deleted");
       fetchUsers();
     } catch (err) {
       console.error(err);
+      toast.error("Could not delete the user");
+    }
+  };
+
+  const handleUserStatus = async (user: UserData) => {
+    try {
+      const response = await fetch(`/api/users/${user._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: user.isBanned ? "unban" : "ban" }),
+      });
+      if (!response.ok) throw new Error("Could not update the user");
+      toast.success(user.isBanned ? "User reactivated" : "User suspended");
+      await fetchUsers();
+    } catch {
+      toast.error("Could not update the user");
     }
   };
 
   const handleDeleteBlog = async (id: string) => {
     if (!confirm("Delete this blog?")) return;
     try {
-      await fetch(`/api/blogs/${id}`, { method: "DELETE" });
+      const response = await fetch(`/api/blogs/${id}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Could not delete the blog");
       toast.success("Blog deleted");
       fetchBlogs();
     } catch (err) {
       console.error(err);
+      toast.error("Could not delete the blog");
     }
   };
 
@@ -206,6 +225,12 @@ export default function DashboardPage() {
                           <p className="truncate text-gray-600" title={user.description}>{user.description || 'No description'}</p>
                         </td>
                         <td className="p-4 text-right">
+                          <button
+                            onClick={() => handleUserStatus(user)}
+                            className="mr-2 rounded-lg bg-gray-100 px-3 py-2 text-sm hover:bg-gray-200"
+                          >
+                            {user.isBanned ? "Reactivate" : "Suspend"}
+                          </button>
                           <button 
                             onClick={() => handleDeleteUser(user._id)}
                             className="p-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg"

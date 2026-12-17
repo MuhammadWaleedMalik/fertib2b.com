@@ -15,7 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FertiB2B | Global Fertilizer Trade Platform",
+  icons: {"icon":"/fertib2b.ico"},
+
+  title: "fertib2b",
   description: "The leading B2B marketplace for fertilizer producers, suppliers, and traders.",
 };
 

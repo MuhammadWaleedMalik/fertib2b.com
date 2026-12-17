@@ -142,10 +142,10 @@ const contactData = {
   subheading: "Chat to our friendly team",
   paragraph: "If you have questions or need assistance with our B2B marketplace, our team is here to help. Reach out to us anytime for prompt and professional support.",
   contactMethods: [
-    { icon: FaEnvelope, title: "Email", detail: "hi@getfertilizer.com", link: "mailto:hi@getfertilizer.com" },
+    { icon: FaEnvelope, title: "Email", detail: "hi@getfertilizer.com", link: "mailto:fertib2b@info.com" },
     { icon: FaComments, title: "Live chat", detail: "Our friendly team is here to help", link: "#" },
     { icon: FaMapMarkerAlt, title: "Office", detail: "Tataki 47, Glifada 166 75, Greece", link: "#" },
-    { icon: FaPhone, title: "Phone", detail: "Mon-Fri from 8am to 5pm", link: "tel:+306973978481" },
+    { icon: FaPhone, title: "Phone", detail: "Mon-Fri from 8am to 5pm", link: "tel:12345678" },
   ],
 };
 

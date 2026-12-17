@@ -6,6 +6,8 @@ const UserSchema = new mongoose.Schema({
   password: { type: String, required: true },
   age: { type: Number },
   description: { type: String },
+  isBanned: { type: Boolean, default: false },
+  sessionVersion: { type: Number, default: 0 },
   role: { type: String, default: 'user', enum: ['user', 'admin'] }
 }, { timestamps: true });
 
