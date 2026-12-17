@@ -38,7 +38,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-bold mb-1">Email Us</h4>
-                  <p className="text-gray-400">hi@getfertilizer.com</p>
+                  <p className="text-gray-400">contact@fertib2b.invalid</p>
                 </div>
               </div>
               <div className="flex gap-6">
